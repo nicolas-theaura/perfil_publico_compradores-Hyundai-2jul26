@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compradores Hyundai — Perfil de audiencia</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--card2:#1c2230;--border:#2a3340;--txt:#e6edf3;--muted:#8b98a5;--acc:#00aad2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.5;padding:32px 20px 60px}
+.wrap{max-width:1180px;margin:0 auto}
+header.main{text-align:center;margin-bottom:22px}
+.badge{display:inline-block;background:var(--acc);color:#fff;font-size:12px;font-weight:800;letter-spacing:1px;padding:5px 14px;border-radius:20px;text-transform:uppercase}
+h1{font-size:30px;font-weight:800;margin:12px 0 6px;letter-spacing:-.5px}
+.sub{color:var(--muted);font-size:15px}
+.tabs{display:flex;gap:10px;justify-content:center;margin:22px 0 28px}
+.tabs button{cursor:pointer;font-weight:700;font-size:14px;padding:10px 22px;border-radius:24px;border:1px solid var(--border);background:var(--card);color:var(--txt);transition:.15s}
+.tabs button.active{background:var(--acc);border-color:var(--acc);color:#fff}
+.view{display:none} .view.active{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 12px;text-align:center}
+.kpi .n{font-size:26px;font-weight:800;color:var(--acc)}
+.kpi .l{font-size:11px;color:var(--muted);margin-top:5px;text-transform:uppercase;letter-spacing:.5px}
+.insight{background:var(--card2);border-left:4px solid var(--acc);border-radius:10px;padding:16px 20px;margin-bottom:24px;font-size:14px;color:var(--muted)}
+.insight b{color:var(--txt)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.card h3{font-size:15px;margin-bottom:3px} .card .desc{color:var(--muted);font-size:12px;margin-bottom:14px}
+.chart-box{position:relative;height:250px} .chart-box.tall{height:300px} .full{grid-column:1/-1}
+.mcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:18px}
+.mhead{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px}
+.mhead .name{font-size:19px;font-weight:800;color:var(--acc)}
+.mhead .cnt{color:var(--muted);font-size:13px}
+.mhead .mini{margin-left:auto;display:flex;gap:18px;font-size:13px;color:var(--muted)}
+.mhead .mini b{color:var(--txt);font-size:15px}
+.mgrid{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:16px}
+@media(max-width:760px){.mgrid{grid-template-columns:1fr}}
+.mgrid .lbl{font-size:12px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.mbox{position:relative;height:180px}
+.note{font-size:11px;color:var(--muted);margin-top:14px;font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;border-top:1px solid var(--border);padding-top:20px}
+</style></head><body><div class="wrap">
+<header class="main">
+  <span class="badge">Base completa de compradores</span>
+  <h1>Compradores Hyundai — Perfil de audiencia</h1>
+  <p class="sub">Totalidad de nuestros compradores Hyundai: 376 operaciones · Vista general y desglose por modelo</p>
+</header>
+<div class="tabs">
+  <button id="tab-gen" class="active" onclick="showView('gen')">Vista general</button>
+  <button id="tab-mod" onclick="showView('mod')">Por modelo</button>
+</div>
+
+<div id="view-gen" class="view active">
+  <div class="kpis">
+    <div class="kpi"><div class="n">376</div><div class="l">Compradores</div></div>
+    <div class="kpi"><div class="n">52%</div><div class="l">Masculino</div></div>
+    <div class="kpi"><div class="n">50.3</div><div class="l">Edad promedio</div></div>
+    <div class="kpi"><div class="n">50-59</div><div class="l">Rango clave</div></div>
+    <div class="kpi"><div class="n" style="font-size:19px">CABA</div><div class="l">Zona principal</div></div>
+  </div>
+  <div class="insight" id="ins-gen"></div>
+  <div class="grid">
+    <div class="card"><h3>Sexo</h3><p class="desc">Distribución de todos los compradores.</p><div class="chart-box"><canvas id="g_sexo"></canvas></div></div>
+    <div class="card"><h3>Rangos de edad</h3><p class="desc">% sobre 334 con fecha de nacimiento.</p><div class="chart-box"><canvas id="g_edadPie"></canvas></div></div>
+    <div class="card full"><h3>Compradores por rango de edad</h3><p class="desc">Cantidad por franja etaria.</p><div class="chart-box tall"><canvas id="g_edadBar"></canvas></div></div>
+    <div class="card"><h3>Ubicación</h3><p class="desc">Zona de residencia.</p><div class="chart-box"><canvas id="g_geo"></canvas></div></div>
+    <div class="card"><h3>Origen / canal</h3><p class="desc">De dónde vino la operación.</p><div class="chart-box"><canvas id="g_origen"></canvas></div></div>
+    <div class="card"><h3>Estado civil</h3><p class="desc">Registrado en el CRM.</p><div class="chart-box"><canvas id="g_civil"></canvas></div></div>
+  </div>
+</div>
+
+<div id="view-mod" class="view">
+  <div class="insight">📊 Mismos indicadores que la vista general, pero <b>segmentados por familia de modelo</b>. Cada bloque muestra el perfil de quién compra ese modelo puntual.</div>
+  <div id="models-container"></div>
+</div>
+
+<p class="note">Base = totalidad de compradores Hyundai en el CRM. Porcentajes orientativos (tendencias). Edad calculada sobre registros con fecha de nacimiento válida; puede haber registros con sexo o edad sin dato.</p>
+<footer>Perfil de audiencia · Compradores Hyundai · Datos del CRM (Guinius)</footer>
+</div>
+<script>
+const D={"overall": {"n": 376, "sexo": {"Masculino": 195, "Femenino": 121, "Sin definir": 60}, "pct_m": 52, "n_age": 334, "avg": 50.3, "keyr": "50-59", "rangos": [34, 41, 72, 96, 65, 26], "geo": {"CABA": 176, "GBA / Prov. BA": 173, "Interior": 2, "Sin dato": 25}, "topgeo": "CABA", "origen": {"SALON": 225, "EC - OTROS": 66, "BASE DE CLIENTES": 33, "EC - MERCADO LIBRE": 27, "ADS - FACEBOOK": 9, "ADS - GOOGLE": 6, "PAGINA WEB": 5, "ADS - Meta": 2, "RRSS - INSTAGRAM": 2, "CAMPAÑA - EMAIL MARKETING": 1}, "civil": {"Soltero": 235, "Casado": 80, "Sin dato": 45, "Divorciado": 11, "Viudo": 4, "Concubino": 1}}, "models": {"HB20": {"n": 218, "sexo": {"Masculino": 118, "Femenino": 74, "Sin definir": 26}, "pct_m": 54, "n_age": 201, "avg": 48.6, "keyr": "50-59", "rangos": [27, 29, 36, 63, 29, 17], "geo": {"CABA": 91, "GBA / Prov. BA": 116, "Interior": 1, "Sin dato": 10}, "topgeo": "GBA / Prov. BA", "origen": {"SALON": 129, "EC - OTROS": 45, "BASE DE CLIENTES": 25, "EC - MERCADO LIBRE": 6, "ADS - GOOGLE": 4, "PAGINA WEB": 3, "ADS - FACEBOOK": 3, "RRSS - INSTAGRAM": 2, "CAMPAÑA - EMAIL MARKETING": 1}, "civil": {"Soltero": 148, "Casado": 45, "Sin dato": 20, "Divorciado": 2, "Viudo": 2, "Concubino": 1}}, "Creta": {"n": 114, "sexo": {"Masculino": 57, "Femenino": 42, "Sin definir": 15}, "pct_m": 50, "n_age": 102, "avg": 53.3, "keyr": "50-59", "rangos": [5, 8, 26, 29, 28, 6], "geo": {"CABA": 62, "GBA / Prov. BA": 45, "Interior": 1, "Sin dato": 6}, "topgeo": "CABA", "origen": {"SALON": 70, "EC - OTROS": 18, "EC - MERCADO LIBRE": 9, "BASE DE CLIENTES": 6, "ADS - FACEBOOK": 5, "PAGINA WEB": 2, "ADS - Meta": 2, "ADS - GOOGLE": 2}, "civil": {"Soltero": 69, "Casado": 29, "Sin dato": 9, "Divorciado": 6, "Viudo": 1}}, "Tucson": {"n": 35, "sexo": {"Masculino": 18, "Femenino": 3, "Sin definir": 14}, "pct_m": 51, "n_age": 25, "avg": 51.7, "keyr": "40-49", "rangos": [2, 3, 7, 4, 6, 3], "geo": {"CABA": 20, "GBA / Prov. BA": 8, "Interior": 0, "Sin dato": 7}, "topgeo": "CABA", "origen": {"SALON": 21, "EC - MERCADO LIBRE": 10, "EC - OTROS": 2, "BASE DE CLIENTES": 2}, "civil": {"Soltero": 14, "Sin dato": 12, "Casado": 6, "Divorciado": 2, "Viudo": 1}}, "Staria": {"n": 6, "sexo": {"Masculino": 1, "Femenino": 2, "Sin definir": 3}, "pct_m": 17, "n_age": 4, "avg": 55.2, "keyr": "40-49", "rangos": [0, 0, 2, 0, 2, 0], "geo": {"CABA": 3, "GBA / Prov. BA": 2, "Interior": 0, "Sin dato": 1}, "topgeo": "CABA", "origen": {"SALON": 3, "ADS - FACEBOOK": 1, "EC - OTROS": 1, "EC - MERCADO LIBRE": 1}, "civil": {"Sin dato": 3, "Soltero": 2, "Divorciado": 1}}, "H1": {"n": 2, "sexo": {"Masculino": 1, "Femenino": 0, "Sin definir": 1}, "pct_m": 50, "n_age": 1, "avg": 35.0, "keyr": "30-39", "rangos": [0, 1, 0, 0, 0, 0], "geo": {"CABA": 0, "GBA / Prov. BA": 1, "Interior": 0, "Sin dato": 1}, "topgeo": "GBA / Prov. BA", "origen": {"SALON": 1, "EC - MERCADO LIBRE": 1}, "civil": {"Soltero": 1, "Sin dato": 1}}, "Santa Fe": {"n": 1, "sexo": {"Masculino": 0, "Femenino": 0, "Sin definir": 1}, "pct_m": 0, "n_age": 1, "avg": 41.0, "keyr": "40-49", "rangos": [0, 0, 1, 0, 0, 0], "geo": {"CABA": 0, "GBA / Prov. BA": 1, "Interior": 0, "Sin dato": 0}, "topgeo": "GBA / Prov. BA", "origen": {"SALON": 1}, "civil": {"Soltero": 1}}}, "age": ["18-29", "30-39", "40-49", "50-59", "60-69", "70+"], "acc": "#00aad2", "pal": ["#00aad2", "#4cc6e3", "#9adcef", "#0078a0", "#005066", "#3a6270"]};
+Chart.defaults.color='#8b98a5'; Chart.defaults.font.family="'Segoe UI',system-ui,sans-serif";
+const ACC=D.acc, PAL=D.pal;
+const pct=(v,t)=>t?((v/t)*100).toFixed(1)+'%':'0%';
+const sexColors=['','',''].map((_,i)=>[ACC,PAL[2],'#6e7681'][i]);
+function donut(el,labels,data,colors,legend=true){const t=data.reduce((a,b)=>a+b,0);
+ return new Chart(el,{type:'doughnut',data:{labels,datasets:[{data,backgroundColor:colors,borderColor:'#0d1117',borderWidth:2}]},
+ options:{cutout:'55%',plugins:{legend:{display:legend,position:'bottom',labels:{padding:10,font:{size:11}}},
+ tooltip:{callbacks:{label:c=>' '+c.label+': '+c.raw+' ('+pct(c.raw,t)+')'}}}}});}
+function pie(el,labels,data,colors){const t=data.reduce((a,b)=>a+b,0);
+ return new Chart(el,{type:'pie',data:{labels,datasets:[{data,backgroundColor:colors,borderColor:'#0d1117',borderWidth:2}]},
+ options:{plugins:{legend:{position:'bottom',labels:{padding:9,font:{size:11}}},
+ tooltip:{callbacks:{label:c=>' '+c.label+': '+c.raw+' ('+pct(c.raw,t)+')'}}}}});}
+function ageBar(el,data,total){const mx=Math.max(...data);
+ return new Chart(el,{type:'bar',data:{labels:D.age,datasets:[{data,backgroundColor:data.map(v=>v===mx&&mx>0?ACC:'#3a4252'),borderRadius:5}]},
+ options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.raw+' ('+pct(c.raw,total)+')'}}},
+ scales:{y:{beginAtZero:true,grid:{color:'#222b36'}},x:{grid:{display:false},ticks:{font:{size:10}}}}}});}
+
+function sexData(s){return [s['Masculino']||0,s['Femenino']||0,s['Sin definir']||0];}
+function geoData(g){return [g['CABA']||0,g['GBA / Prov. BA']||0,g['Interior']||0,g['Sin dato']||0];}
+
+// ---- General ----
+const ov=D.overall;
+document.getElementById('ins-gen').innerHTML='🎯 <b>Comprador típico:</b> perfil '+
+ (ov.pct_m>=55?'mayormente masculino':(ov.pct_m<=48?'con reparto de sexo parejo':'de leve mayoría masculina'))+
+ ' ('+ov.pct_m+'% hombres), edad promedio <b>'+ov.avg+' años</b>, rango más numeroso <b>'+ov.keyr+
+ '</b>, concentrado en <b>'+ov.topgeo+'</b>.';
+donut(document.getElementById('g_sexo'),['Masculino','Femenino','Sin definir'],sexData(ov.sexo),[ACC,PAL[2],'#6e7681']);
+pie(document.getElementById('g_edadPie'),D.age,ov.rangos,PAL.concat(['#6e7681']));
+ageBar(document.getElementById('g_edadBar'),ov.rangos,ov.n_age);
+donut(document.getElementById('g_geo'),['CABA','GBA / Prov. BA','Interior','Sin dato'],geoData(ov.geo),[ACC,PAL[1],PAL[2],'#6e7681']);
+{const o=[["SALON", 225], ["EC - OTROS", 66], ["BASE DE CLIENTES", 33], ["EC - MERCADO LIBRE", 27], ["ADS - FACEBOOK", 9], ["ADS - GOOGLE", 6], ["Otros", 10]];pie(document.getElementById('g_origen'),o.map(x=>x[0]),o.map(x=>x[1]),PAL.concat(['#6e7681']));}
+{const c=[["Soltero", 235], ["Casado", 80], ["Sin dato", 45], ["Divorciado", 11], ["Viudo", 4]];donut(document.getElementById('g_civil'),c.map(x=>x[0]),c.map(x=>x[1]),PAL.concat(['#6e7681']));}
+
+// ---- Por modelo ----
+const cont=document.getElementById('models-container');
+Object.entries(D.models).forEach(([name,m],i)=>{
+ const id='m'+i;
+ const div=document.createElement('div'); div.className='mcard';
+ div.innerHTML=`<div class="mhead"><span class="name">${name}</span><span class="cnt">${m.n} compradores</span>
+   <span class="mini"><span>Edad prom.<br><b>${m.avg||'—'}</b></span><span>Masculino<br><b>${m.pct_m}%</b></span>
+   <span>Rango clave<br><b>${m.keyr}</b></span><span>Zona top<br><b>${m.topgeo}</b></span></span></div>
+   <div class="mgrid">
+     <div><div class="lbl">Sexo</div><div class="mbox"><canvas id="${id}_s"></canvas></div></div>
+     <div><div class="lbl">Edad</div><div class="mbox"><canvas id="${id}_a"></canvas></div></div>
+     <div><div class="lbl">Ubicación</div><div class="mbox"><canvas id="${id}_g"></canvas></div></div>
+   </div>`;
+ cont.appendChild(div);
+ donut(document.getElementById(id+'_s'),['M','F','S/D'],sexData(m.sexo),[ACC,PAL[2],'#6e7681'],true);
+ ageBar(document.getElementById(id+'_a'),m.rangos,m.n_age);
+ donut(document.getElementById(id+'_g'),['CABA','GBA/PBA','Int.','S/D'],geoData(m.geo),[ACC,PAL[1],PAL[2],'#6e7681'],true);
+});
+
+function showView(v){
+ document.getElementById('view-gen').classList.toggle('active',v==='gen');
+ document.getElementById('view-mod').classList.toggle('active',v==='mod');
+ document.getElementById('tab-gen').classList.toggle('active',v==='gen');
+ document.getElementById('tab-mod').classList.toggle('active',v==='mod');
+}
+</script></body></html>
